@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-roboto), Roboto, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* Primary — Google Blue */
+  --color-primary: rgb(26 115 232);
+  --color-on-primary: rgb(255 255 255);
+  --color-primary-container: rgb(211 227 253);
+  --color-on-primary-container: rgb(4 30 73);
+
+  /* Secondary — Google Grey */
+  --color-secondary: rgb(95 99 104);
+  --color-on-secondary: rgb(255 255 255);
+  --color-secondary-container: rgb(232 234 237);
+  --color-on-secondary-container: rgb(32 33 36);
+
+  /* Tertiary — Google Green */
+  --color-tertiary: rgb(52 168 83);
+  --color-tertiary-container: rgb(204 238 214);
+  --color-on-tertiary-container: rgb(19 77 32);
+
+  /* Error — Google Red */
+  --color-error: rgb(217 48 37);
+  --color-error-container: rgb(252 232 230);
+  --color-on-error-container: rgb(197 34 31);
+
+  /* Surface Tonal Hierarchy */
+  --color-surface: rgb(250 250 250);
+  --color-on-surface: rgb(32 33 36);
+  --color-on-surface-variant: rgb(95 99 104);
+  --color-surface-container-lowest: rgb(255 255 255);
+  --color-surface-container-low: rgb(241 243 244);
+  --color-surface-container: rgb(232 234 237);
+  --color-surface-container-high: rgb(218 220 224);
+  --color-surface-container-highest: rgb(189 193 198);
+
+  /* Outline */
+  --color-outline: rgb(154 160 166);
+  --color-outline-variant: rgb(218 220 224);
+
+  /* M3 Shape Scale → maps to rounded-shape-* */
+  --radius-shape-xs: 4px;
+  --radius-shape-sm: 8px;
+  --radius-shape-md: 12px;
+  --radius-shape-lg: 16px;
+  --radius-shape-xl: 28px;
+  --radius-shape-full: 9999px;
+
+  /* M3 Elevation Shadows → maps to shadow-elevation-* */
+  --shadow-elevation-1:
+    0px 1px 2px rgb(0 0 0 / 0.3), 0px 1px 3px 1px rgb(0 0 0 / 0.15);
+  --shadow-elevation-2:
+    0px 1px 2px rgb(0 0 0 / 0.3), 0px 2px 6px 2px rgb(0 0 0 / 0.15);
+  --shadow-elevation-3:
+    0px 4px 8px 3px rgb(0 0 0 / 0.15), 0px 1px 3px rgb(0 0 0 / 0.3);
+}
+
+/* ─── Base styles ───────────────────────────────── */
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  @keyframes scan-line {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(208px);
+      opacity: 1;
+    }
+  }
+  .animate-scan-line {
+    animation: scan-line 2s ease-in-out infinite alternate;
+  }
 }
